@@ -12,10 +12,18 @@ ENTRY = (
 )
 
 
+def checked_entry() -> str:
+    if "\n" in ENTRY or not 1 <= len(ENTRY) <= 160:
+        raise ValueError("entry must be one line of 1 to 160 characters")
+    return ENTRY
+
+
 def main() -> None:
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
+    (output_dir / "entry.txt").write_text(
+        checked_entry() + "\n", encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":
